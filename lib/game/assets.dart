@@ -3,7 +3,7 @@ class Assets {
   static const ground = 'ground.png';
   static const clouds = 'clouds.png';
   static const pipe = 'pipe.png';
-  static const popRotated = 'pipe_rotated.png';
+  static const pipRotated = 'pipe_rotated.png';
 
   static const birdMidFlap = 'bird_midflap.png';
   static const birdUpFlap = 'bird_upflap.png';

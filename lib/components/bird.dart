@@ -1,6 +1,7 @@
 import 'package:flame/components.dart';
 import 'package:flappy_bird/game/assets.dart';
 import 'package:flappy_bird/game/bird_movement.dart';
+import 'package:flappy_bird/game/configuration.dart';
 import 'package:flappy_bird/game/flappy_bird.dart';
 
 class Bird extends SpriteGroupComponent<BirdMovement>
@@ -21,5 +22,12 @@ class Bird extends SpriteGroupComponent<BirdMovement>
       BirdMovement.down: birdDownFlap,
     };
     current = BirdMovement.middle;
+  }
+
+
+  @override
+  void update(double dt){
+    super.update(dt);
+    position.y += Config.birdVelocity * dt;
   }
 }

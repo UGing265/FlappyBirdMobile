@@ -1,4 +1,4 @@
-import 'dart:developer';
+
 
 import 'package:flame/components.dart';
 import 'package:flame/flame.dart';
@@ -22,15 +22,16 @@ class Pipe extends SpriteComponent with HasGameReference<FlappyBird>{
   Future<void> onLoad() async {
     final pipe = await Flame.images.load(Assets.pipe);
     final pipeRotated = await Flame.images.load(Assets.pipRotated);
-    size = Vector2(50, height);
+    size = Vector2(70, height);
+
     switch (pipePosition){
       case PipePosition.top:
         position.y = 0;
         sprite = Sprite(pipeRotated);
         break;
       case PipePosition.bottom:
-      position.y = game.size.y - size.y - Config.groundHeight;
-      sprite = Sprite(pipe);
+        position.y = game.size.y - size.y - Config.groundHeight;
+        sprite = Sprite(pipe);
         break;
     }
   }

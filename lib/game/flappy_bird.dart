@@ -1,5 +1,4 @@
 import 'package:flame/events.dart';
-import 'package:flame/input.dart';
 import 'package:flame/timer.dart';
 import 'package:flame/game.dart';
 import 'package:flappy_bird/components/background.dart';

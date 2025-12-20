@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 
 class FlappyBird extends FlameGame with TapCallbacks, HasCollisionDetection {
   
+  bool isBirdUp = false;
   late Bird bird;
   late TextComponent score;
   Timer interval = Timer(Config.pipeInterval, repeat: true);
@@ -42,6 +43,11 @@ TextComponent buildScore(){
   void onTapDown(TapDownEvent event){
     super.onTapDown(event);
     bird.fly();
+    isBirdUp = true;
+    if(isBirdUp){
+      bird.velocity = 50;
+      isBirdUp = false;
+    }
   }
 
 

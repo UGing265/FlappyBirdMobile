@@ -1,6 +1,7 @@
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flame/effects.dart';
+import 'package:flame_audio/flame_audio.dart';
 import 'package:flappy_bird/game/assets.dart';
 import 'package:flappy_bird/game/bird_movement.dart';
 import 'package:flappy_bird/game/configuration.dart';
@@ -12,6 +13,7 @@ class Bird extends SpriteGroupComponent<BirdMovement>
   Bird();
 
   int score = 0;
+  double velocity = 50;
 
   @override
   Future<void> onLoad() async {
@@ -39,6 +41,7 @@ class Bird extends SpriteGroupComponent<BirdMovement>
       ),
     );
     current = BirdMovement.up;
+    FlameAudio.play(Assets.flying);
   }
 
   @override 
@@ -57,6 +60,7 @@ class Bird extends SpriteGroupComponent<BirdMovement>
   }
 
   void gameOver(){
+    FlameAudio.play(Assets.collision);
     game.overlays.add('gameOver');
     game.pauseEngine();
     game.isHit = true;
@@ -65,6 +69,10 @@ class Bird extends SpriteGroupComponent<BirdMovement>
   @override
   void update(double dt){
     super.update(dt);
-    position.y += Config.birdVelocity * dt;
+    velocity += Config.birdVelocity * 2 * dt;
+    position.y += velocity * dt;
+    if(position.y < 100){
+      position.y = 100;
+    }
   }
 }

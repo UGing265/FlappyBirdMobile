@@ -27,7 +27,7 @@ class FlappyBird extends FlameGame with TapCallbacks {
   @override
   void onTapDown(TapDownEvent event){
     super.onTapDown(event);
-    //bird.fly();
+    bird.fly();
   }
 
 

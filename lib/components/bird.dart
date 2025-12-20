@@ -1,8 +1,10 @@
 import 'package:flame/components.dart';
+import 'package:flame/effects.dart';
 import 'package:flappy_bird/game/assets.dart';
 import 'package:flappy_bird/game/bird_movement.dart';
 import 'package:flappy_bird/game/configuration.dart';
 import 'package:flappy_bird/game/flappy_bird.dart';
+import 'package:flutter/animation.dart';
 
 class Bird extends SpriteGroupComponent<BirdMovement>
     with HasGameReference<FlappyBird> {
@@ -24,6 +26,15 @@ class Bird extends SpriteGroupComponent<BirdMovement>
     current = BirdMovement.middle;
   }
 
+  void fly(){
+    add(
+      MoveByEffect(Vector2(0, Config.gravity),
+      EffectController(duration: 0.2, curve: Curves.decelerate),
+      onComplete: () => current = BirdMovement.down,
+      ),
+    );
+    current = BirdMovement.up;
+  }
 
   @override
   void update(double dt){

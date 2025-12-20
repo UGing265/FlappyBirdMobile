@@ -11,6 +11,8 @@ class Bird extends SpriteGroupComponent<BirdMovement>
     with HasGameReference<FlappyBird>, CollisionCallbacks {
   Bird();
 
+  int score = 0;
+
   @override
   Future<void> onLoad() async {
     final birdMidFlap = await game.loadSprite(Assets.birdMidFlap);
@@ -49,8 +51,15 @@ class Bird extends SpriteGroupComponent<BirdMovement>
     gameOver();
   }
 
+  void reset(){
+    position = Vector2(50, game.size.y / 2 - size.y / 2);
+    //score = 0;
+  }
+
   void gameOver(){
+    game.overlays.add('gameOver');
     game.pauseEngine();
+    game.isHit = true;
   }
 
   @override

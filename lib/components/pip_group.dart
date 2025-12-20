@@ -17,8 +17,8 @@ class PipeGroup extends PositionComponent with HasGameReference<FlappyBird>{
     position.x = game.size.x;
 
     final heightMinusGround = game.size.y - Config.groundHeight;
-    final spacing = 100 +  _random.nextDouble() * (heightMinusGround / 10);
-    final centerY = -100 + spacing + _random.nextDouble() * (heightMinusGround - spacing);
+    final spacing = 150 +  _random.nextDouble() * (heightMinusGround / 10);
+    final centerY = spacing + _random.nextDouble() * (heightMinusGround - spacing);
 
 
     addAll([
@@ -34,7 +34,18 @@ class PipeGroup extends PositionComponent with HasGameReference<FlappyBird>{
 
     if(position.x < -20){
       removeFromParent();
-      debugPrint("gay");
+      updateScore();
+      //debugPrint("gay");
     }
+    if(game.isHit){
+      removeFromParent();
+      game.bird.score = 0;
+      game.isHit = false;
+    }
+    
+  }
+
+  void updateScore() {
+    game.bird.score += 1;
   }
 }

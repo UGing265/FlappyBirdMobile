@@ -5,3 +5,7 @@
 # Xcode-related
 **/dgph
 **/xcuserdata/
+
+.gemini/
+.github/skills/
+.github/copilot-instructions.md

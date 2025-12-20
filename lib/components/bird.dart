@@ -1,13 +1,14 @@
+import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flame/effects.dart';
 import 'package:flappy_bird/game/assets.dart';
 import 'package:flappy_bird/game/bird_movement.dart';
 import 'package:flappy_bird/game/configuration.dart';
 import 'package:flappy_bird/game/flappy_bird.dart';
-import 'package:flutter/animation.dart';
+import 'package:flutter/cupertino.dart';
 
 class Bird extends SpriteGroupComponent<BirdMovement>
-    with HasGameReference<FlappyBird> {
+    with HasGameReference<FlappyBird>, CollisionCallbacks {
   Bird();
 
   @override
@@ -24,6 +25,8 @@ class Bird extends SpriteGroupComponent<BirdMovement>
       BirdMovement.down: birdDownFlap,
     };
     current = BirdMovement.middle;
+
+    add(RectangleHitbox());
   }
 
   void fly(){
@@ -34,6 +37,20 @@ class Bird extends SpriteGroupComponent<BirdMovement>
       ),
     );
     current = BirdMovement.up;
+  }
+
+  @override 
+  void onCollisionStart(
+    Set<Vector2> intersectionPoints,
+    PositionComponent other,
+  ){
+    super.onCollisionStart(intersectionPoints, other);
+    debugPrint("collision Detected");
+    gameOver();
+  }
+
+  void gameOver(){
+    game.pauseEngine();
   }
 
   @override

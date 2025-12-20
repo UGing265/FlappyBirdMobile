@@ -8,7 +8,7 @@ import 'package:flappy_bird/components/ground.dart';
 import 'package:flappy_bird/components/pip_group.dart';
 import 'package:flappy_bird/game/configuration.dart';
 
-class FlappyBird extends FlameGame with TapCallbacks {
+class FlappyBird extends FlameGame with TapCallbacks, HasCollisionDetection {
   
   late Bird bird;
   Timer interval = Timer(Config.pipeInterval, repeat: true);

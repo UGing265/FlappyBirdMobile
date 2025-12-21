@@ -1,0 +1,34 @@
+workflows:
+  ios-release-unsigned:
+    name: iOS Release (Unsigned)
+    instance_type: mac_mini_m1
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Get dependencies
+        script: |
+          flutter packages pub get
+          find . -name "Podfile" -exec dir {} \;
+      
+      - name: Install Pods
+        script: |
+          find . -name "Podfile" -exec sh -c 'cd $(dirname {}) && pod install' \;
+
+      - name: Build iOS Release (No Signing)
+        script: |
+          # Đây là dòng quan trọng nhất để fix lỗi crash
+          flutter build ios --release --no-codesign
+
+      - name: Auto package IPA (Tự nén file)
+        script: |
+          # Script này sẽ tự làm bước "tạo Payload" giúp bạn
+          cd build/ios/iphoneos
+          mkdir Payload
+          mv Runner.app Payload/
+          zip -r Runner.ipa Payload
+
+    artifacts:
+      - build/ios/iphoneos/Runner.ipa
+ 
